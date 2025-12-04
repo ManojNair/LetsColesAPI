@@ -1,0 +1,6 @@
+@LetsColesAPI_HostAddress = http://localhost:5019
+
+GET {{LetsColesAPI_HostAddress}}/weatherforecast/
+Accept: application/json
+
+###
