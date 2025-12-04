@@ -33,9 +33,25 @@ app.MapGet("/weatherforecast", () =>
 })
 .WithName("GetWeatherForecast");
 
+app.MapGet("/coffees", () =>
+{
+    var coffees = new[]
+    {
+        new Coffee(1, "Espresso", "Strong black coffee", 2.50m),
+        new Coffee(2, "Cappuccino", "Espresso with steamed milk and foam", 3.50m),
+        new Coffee(3, "Latte", "Espresso with steamed milk", 4.00m),
+        new Coffee(4, "Americano", "Espresso with hot water", 3.00m),
+        new Coffee(5, "Mocha", "Espresso with chocolate and steamed milk", 4.50m)
+    };
+    return coffees;
+})
+.WithName("GetCoffees");
+
 app.Run();
 
 record WeatherForecast(DateOnly Date, int TemperatureC, string? Summary)
 {
     public int TemperatureF => 32 + (int)(TemperatureC / 0.5556);
 }
+
+record Coffee(int Id, string Name, string Description, decimal Price);
